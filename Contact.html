@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalLoop | Contact Us</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans matching existing LocalLoop pages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        tealbrand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        warmbg: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for subtle patterns, animations, and card elevation -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(20, 184, 166, 0.14) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+
+        .info-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.08);
+            border-color: rgba(20, 184, 166, 0.4);
+        }
+
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-animate {
+            animation: toastSlide 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-tealbrand-100 selection:text-tealbrand-700 min-h-screen flex flex-col">
+
+    <main class="flex-1 w-full">
+
+        <!-- =========================================
+             1. COMPACT HERO BANNER
+             (No navbar, menu, or external links)
+        ========================================== -->
+        <section class="relative bg-navy-900 text-white overflow-hidden">
+            <div class="absolute inset-0 hero-pattern opacity-60 pointer-events-none"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-tealbrand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-28 -left-16 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Subtle Decorative SVG Network Graphic -->
+            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-80 h-56 opacity-20 pointer-events-none">
+                <circle cx="55" cy="65" r="6" fill="#2dd4bf"/>
+                <circle cx="165" cy="30" r="8" fill="#34d399"/>
+                <circle cx="270" cy="90" r="7" fill="#2dd4bf"/>
+                <circle cx="110" cy="165" r="7" fill="#38bdf8"/>
+                <circle cx="220" cy="175" r="6" fill="#34d399"/>
+                <path d="M55 65 L165 30 L270 90 L220 175 L110 165 Z" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path d="M165 30 L110 165 M55 65 L220 175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+            </svg>
+
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+                <div class="max-w-3xl space-y-5 animate-fade-up">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <span class="flex h-2.5 w-2.5 rounded-full bg-tealbrand-500"></span>
+                        <span class="text-xs sm:text-sm font-medium tracking-wide text-tealbrand-100">
+                            LocalLoop &bull; Get in Touch
+                        </span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                        Contact <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">LocalLoop</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Have a question, feedback, an event or resource update, or a partnership idea? Reach out directly to our team below—we love hearing from neighbors and local organizations.
+                    </p>
+                </div>
+
+                <!-- 3-Item Quick-Info Strip -->
+                <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl animate-fade-up delay-100">
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">Typically replies in 1–2 business days</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-teal-300 flex-shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">Direct team emails</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-300 flex-shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">Open to community feedback</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             2. TWO-COLUMN CONTACT HUB
+        ========================================== -->
+        <section id="contactHub" class="max-w-6xl mx-auto px-5 sm:px-8 -mt-8 relative z-10 pb-16 sm:pb-20 animate-fade-up delay-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- LEFT COLUMN: Interactive Contact Form -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/60 overflow-hidden">
+                    <div class="px-6 sm:px-8 pt-7 pb-5 border-b border-slate-100">
+                        <span class="text-xs font-bold uppercase tracking-widest text-tealbrand-600">Send a Message</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1 tracking-tight">
+                            We’d love to hear from you
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1.5">
+                            Fill out the form below and our co-founders will review your message promptly.
+                        </p>
+                    </div>
+
+                    <!-- Confirmation Banner (Hidden until submit) -->
+                    <div id="contactSuccess" class="hidden m-6 sm:m-8 p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-display font-bold text-lg text-emerald-950">Message Received!</h3>
+                                <p id="contactSuccessText" class="text-sm text-emerald-800 leading-relaxed"></p>
+                                <button
+                                    id="resetFormBtn"
+                                    type="button"
+                                    class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition"
+                                >
+                                    Send Another Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form id="contactForm" class="p-6 sm:p-8 space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Full Name <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    id="cName"
+                                    type="text"
+                                    required
+                                    placeholder="Your full name"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/40 focus:border-tealbrand-500 focus:bg-white transition"
+                                >
+                            </div>
+                            <div>
+                                <label for="cEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Email Address <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    id="cEmail"
+                                    type="email"
+                                    required
+                                    placeholder="you@example.com"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/40 focus:border-tealbrand-500 focus:bg-white transition"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cType" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Inquiry Type <span class="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="cType"
+                                    required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/40 focus:border-tealbrand-500 focus:bg-white transition"
+                                >
+                                    <option value="General Question">General Question</option>
+                                    <option value="Feedback & Suggestions">Feedback &amp; Suggestions</option>
+                                    <option value="Partnership Inquiry">Partnership Inquiry</option>
+                                    <option value="Event or Resource Update">Event or Resource Update</option>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cSubject" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Subject <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    id="cSubject"
+                                    type="text"
+                                    required
+                                    placeholder="Brief topic of your message"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/40 focus:border-tealbrand-500 focus:bg-white transition"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Message <span class="text-red-500">*</span>
+                            </label>
+                            <textarea
+                                id="cMessage"
+                                rows="5"
+                                required
+                                placeholder="How can our team help you? Include any event dates, resource details, or partnership ideas..."
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/40 focus:border-tealbrand-500 focus:bg-white transition"
+                            ></textarea>
+                        </div>
+
+                        <p id="contactError" class="hidden text-xs sm:text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+
+                        <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs text-slate-500">Demo form &bull; Submissions are simulated client-side.</span>
+                            <button
+                                type="submit"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-tealbrand-700 transition shadow-sm"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                </svg>
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT COLUMN: Direct Team Contact Cards -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="px-1">
+                        <span class="text-xs font-bold uppercase tracking-widest text-tealbrand-600">Direct Team Emails</span>
+                        <h2 class="font-display text-2xl font-bold text-navy-900 mt-1 tracking-tight">Reach our founders</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Prefer to email us directly? Use the copy buttons below to grab either co-founder’s address.
+                        </p>
+                    </div>
+
+                    <!-- Card 1: Rushan Mehta -->
+                    <article class="info-card bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-br from-navy-900 to-tealbrand-600 flex-shrink-0 shadow-sm">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full rounded-full">
+                                    <circle cx="50" cy="50" r="50" fill="#0f172a"/>
+                                    <circle cx="50" cy="50" r="44" fill="none" stroke="#14b8a6" stroke-width="2" stroke-opacity="0.45"/>
+                                    <text x="50" y="59" text-anchor="middle" fill="#ccfbf1" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="800" letter-spacing="1">RM</text>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-display text-lg font-bold text-navy-900">Rushan Mehta</h3>
+                                <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-tealbrand-50 text-tealbrand-700 border border-tealbrand-100">
+                                    Co-Founder &amp; Lead Developer
+                                </span>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Technical questions, website updates, general inquiries
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-medium text-navy-900 break-all">rushanmehta77@gmail.com</span>
+                            <button
+                                type="button"
+                                onclick="copyEmail('rushanmehta77@gmail.com', this)"
+                                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-tealbrand-700 transition whitespace-nowrap flex-shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                Copy Email
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Raashi Mehta -->
+                    <article class="info-card bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-br from-tealbrand-600 to-emerald-500 flex-shrink-0 shadow-sm">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full rounded-full">
+                                    <circle cx="50" cy="50" r="50" fill="#0f766e"/>
+                                    <circle cx="50" cy="50" r="44" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-opacity="0.5"/>
+                                    <text x="50" y="59" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="800" letter-spacing="1">RM</text>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-display text-lg font-bold text-navy-900">Raashi Mehta</h3>
+                                <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                    Co-Founder &amp; Community Strategy Lead
+                                </span>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Partnerships, outreach, feedback &amp; events
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-medium text-navy-900 break-all">raashimehta8@gmail.com</span>
+                            <button
+                                type="button"
+                                onclick="copyEmail('raashimehta8@gmail.com', this)"
+                                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-tealbrand-700 text-white text-xs font-semibold hover:bg-navy-900 transition whitespace-nowrap flex-shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                Copy Email
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Friendly Response Note -->
+                    <div class="bg-tealbrand-50/80 border border-tealbrand-100 rounded-2xl p-5 flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-white border border-tealbrand-100 text-tealbrand-600 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-navy-900">Quick Response Promise</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                As a student-led initiative, we check messages daily after school and respond to all community inquiries within 1–2 business days.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. QUESTIONS & FEEDBACK / COMMON TOPICS
+        ========================================== -->
+        <section class="bg-slate-100/80 border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-tealbrand-600">
+                        Questions &amp; Feedback
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-1.5 tracking-tight">
+                        Common Topics &amp; FAQs
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Quick answers to the questions we receive most often from residents and local organizations.
+                    </p>
+                </div>
+
+                <!-- 3-Card FAQ Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- FAQ 1 -->
+                    <div class="info-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-tealbrand-50 text-tealbrand-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-navy-900">
+                            How do I suggest a local resource or event?
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Select <strong>“Event or Resource Update”</strong> in the contact form above and include the name, date or hours, location, and a brief description so our team can verify and add it.
+                        </p>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="info-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-navy-900">
+                            How can I update outdated information?
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Spot changed hours, a moved address, or a canceled event? Send us a quick message or email Rushan directly so we can keep LocalLoop accurate for everyone.
+                        </p>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="info-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-navy-900">
+                            Is LocalLoop free for organizations and residents?
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Yes—LocalLoop is 100% free to browse, search, and submit community listings. Our goal is removing barriers so every neighbor can discover trusted local support.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Share Quick Feedback Callout Box -->
+                <div class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-navy-900">Share Quick Feedback</h3>
+                            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                Have an idea for a new category, accessibility improvement, or feature? We read every suggestion.
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="selectInquiryAndScroll('Feedback & Suggestions')"
+                        class="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-navy-900 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition whitespace-nowrap w-full sm:w-auto"
+                    >
+                        Send Feedback
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             4. PARTNERSHIP INQUIRIES SECTION
+        ========================================== -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-tealbrand-700 text-white p-7 sm:p-10 lg:p-12 shadow-xl">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-teal-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Partnership Inquiries
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+                            Collaborate with LocalLoop to strengthen our neighborhood.
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                            We welcome local businesses, nonprofits, schools, and civic groups to partner with us. Together we can make community support easier to find and encourage greater participation.
+                        </p>
+
+                        <!-- Partnership Highlights -->
+                        <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-medium text-teal-50">
+                            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3 flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-teal-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Co-hosted events</span>
+                            </div>
+                            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3 flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                                <span>Featured resources</span>
+                            </div>
+                            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3 flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Community sponsorship</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex lg:justify-end">
+                        <button
+                            type="button"
+                            onclick="selectInquiryAndScroll('Partnership Inquiry')"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-navy-900 font-display font-bold text-sm hover:bg-tealbrand-50 transition shadow-lg"
+                        >
+                            Start a Partnership Inquiry
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         5. CLEAN LINK-FREE FOOTER
+    ========================================== -->
+    <footer class="bg-navy-900 text-slate-400 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-tealbrand-600 flex items-center justify-center text-white font-display font-bold text-sm">
+                    LL
+                </div>
+                <div>
+                    <div class="font-display font-bold text-white text-sm tracking-wide">LocalLoop</div>
+                    <div class="text-xs text-slate-400">Connecting Community &amp; Resources</div>
+                </div>
+            </div>
+            <div class="text-xs text-slate-400">
+                LocalLoop &mdash; Built for the FBLA Website Design Competition | Co-founded by Rushan Mehta &amp; Raashi Mehta
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-white/10">
+        Email copied to clipboard!
+    </div>
+
+    <!-- =========================================
+         INTERACTIVE SCRIPT
+    ========================================== -->
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const contactError = document.getElementById('contactError');
+        const contactSuccess = document.getElementById('contactSuccess');
+        const contactSuccessText = document.getElementById('contactSuccessText');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+
+        // Show subtle toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.remove('toast-animate');
+            void toast.offsetWidth; // trigger reflow to restart animation
+            toast.classList.add('toast-animate');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // iFrame-safe copy email helper using document.execCommand('copy')
+        window.copyEmail = function(email, btnEl) {
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'absolute';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(temp);
+
+            if (copied) {
+                showToast(`Copied ${email} to clipboard!`);
+                if (btnEl) {
+                    const originalHTML = btnEl.innerHTML;
+                    btnEl.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btnEl.innerHTML = originalHTML;
+                    }, 1800);
+                }
+            } else {
+                showToast(`Email: ${email}`);
+            }
+        };
+
+        // Smooth scroll to contact form and pre-select Inquiry Type
+        window.selectInquiryAndScroll = function(inquiryType) {
+            contactForm.classList.remove('hidden');
+            contactSuccess.classList.add('hidden');
+            contactError.classList.add('hidden');
+
+            const typeSelect = document.getElementById('cType');
+            typeSelect.value = inquiryType;
+
+            const hub = document.getElementById('contactHub');
+            hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            setTimeout(() => {
+                document.getElementById('cName').focus({ preventScroll: true });
+            }, 500);
+        };
+
+        // Contact Form submission with client-side validation
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('cName').value.trim();
+            const email = document.getElementById('cEmail').value.trim();
+            const type = document.getElementById('cType').value;
+            const subject = document.getElementById('cSubject').value.trim();
+            const message = document.getElementById('cMessage').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                contactError.textContent = 'Please fill out all required fields marked with *.';
+                contactError.classList.remove('hidden');
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                contactError.textContent = 'Please enter a valid email address.';
+                contactError.classList.remove('hidden');
+                return;
+            }
+
+            contactError.classList.add('hidden');
+            contactForm.classList.add('hidden');
+            contactSuccessText.textContent = `Thanks, ${name}! Your "${type}" message regarding "${subject}" has been logged. Our co-founders will typically follow up at ${email} within 1–2 business days.`;
+            contactSuccess.classList.remove('hidden');
+        });
+
+        // Reset form button
+        resetFormBtn.addEventListener('click', () => {
+            contactForm.reset();
+            contactSuccess.classList.add('hidden');
+            contactError.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
